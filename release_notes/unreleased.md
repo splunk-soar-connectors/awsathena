@@ -1,3 +1,5 @@
-# Bug Fixes
+# Breaking Changes
 
-* Restore the query results widget for the Run Query action.
+# Features
+
+# Bug Fixes
