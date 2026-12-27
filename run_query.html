@@ -1,4 +1,6 @@
-<!-- File: run_query.html
+{% extends "widgets/widget_template.html" %}
+{% comment %}
+ File: run_query.html
      Copyright (c) 2017-2026 Splunk Inc.
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -10,19 +12,16 @@
      the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
      either express or implied. See the License for the specific language governing permissions
      and limitations under the License.
--->
-{% extends 'widgets/widget_template.html' %}
+{% endcomment %}
 {% load custom_template %}
-{% block
-  custom_title_prop %}
+{% block custom_title_prop %}
   {% if title_logo %}
     style="background-size: auto 60%;
     background-position: 50%; background-repeat: no-repeat; background-image:
     url('/app_resource/{{ title_logo }}');"
   {% endif %}
 {% endblock %}
-{% block title1
-  %}
+{% block title1 %}
   {{ title1 }}
 {% endblock %}
 {% block title2 %}{{ title2 }}{% endblock %}
@@ -38,24 +37,24 @@
     font-size: 20px;
   }
 
-  .phantom .dataTable th.widget-th {
+  .phantom [data-athena-query-results] th.widget-th {
     border-top: 1px solid !important;
     border-bottom: 1px solid !important;
   }
 
-  .phantom .dataTable td {
+  .phantom [data-athena-query-results] td {
     vertical-align: top;
   }
 
-  .phantom .dataTable td.widget-td a {
+  .phantom [data-athena-query-results] td.widget-td a {
     font-size: 12px;
   }
 
-  .phantom .dataTable {
+  .phantom [data-athena-query-results] {
     font-size: 12px;
   }
 
-  .phantom .dataTable .glyphicon.glyphicon-dot:before {
+  .phantom [data-athena-query-results] .glyphicon.glyphicon-dot:before {
     content: "\25cf";
     font-size: 10px;
   }
@@ -74,7 +73,7 @@
       {% else %}
         <div class="phantom">
           <!--Default View-->
-          <table class="phantom-table dataTable">
+          <table class="phantom-table" data-athena-query-results>
             <thead>
               <tr>
                 {% for column_name in result.header %}<th class="widget-th">{{ column_name }}</th>{% endfor %}
@@ -94,7 +93,10 @@
   </div>
   <!-- Main Div -->
   <script>
-  $.extend(true, $.fn.dataTable.defaults, {
+  $("table[data-athena-query-results]").DataTable({
+    // Keep Athena tables out of other widgets' page-wide dataTable selectors.
+    oClasses: { sTable: "" },
+    retrieve: true,
     pageLength: 5,
     searching: true,
     bLengthChange: false,
@@ -113,7 +115,6 @@
       pagination.toggle(this.api().page.info().pages > 1);
     },
   });
-  $(".dataTable").DataTable();
   </script>
 {% endblock %}
 <!-- Main Start Block -->
