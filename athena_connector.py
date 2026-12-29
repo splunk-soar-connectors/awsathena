@@ -126,7 +126,12 @@ class AthenaConnector(BaseConnector):
             access_key = temp_credentials.get("AccessKeyId")
             secret_key = temp_credentials.get("SecretAccessKey")
             session_token = temp_credentials.get("SessionToken")
-            if not (isinstance(access_key, str) and access_key.strip() and isinstance(secret_key, str) and secret_key.strip()):
+            if not (
+                isinstance(access_key, str)
+                and access_key.strip()
+                and isinstance(secret_key, str)
+                and secret_key.strip()
+            ):
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     "Failed to get temporary credentials: AccessKeyId and SecretAccessKey are required",
@@ -158,7 +163,9 @@ class AthenaConnector(BaseConnector):
             )
 
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, f"Could not create boto3 client: {e}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Could not create boto3 client: {e}"
+            )
 
         return phantom.APP_SUCCESS
 
@@ -182,7 +189,9 @@ class AthenaConnector(BaseConnector):
         return phantom.APP_SUCCESS, resp_json
 
     def _handle_test_connectivity(self, param):
-        action_result = self.add_action_result(ActionResult(self._sanitize_action_parameters(param)))
+        action_result = self.add_action_result(
+            ActionResult(self._sanitize_action_parameters(param))
+        )
 
         if not self._create_client(action_result, param):
             return action_result.get_status()
@@ -197,7 +206,9 @@ class AthenaConnector(BaseConnector):
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _handle_list_queries(self, param):
-        action_result = self.add_action_result(ActionResult(self._sanitize_action_parameters(param)))
+        action_result = self.add_action_result(
+            ActionResult(self._sanitize_action_parameters(param))
+        )
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
 
         if not self._create_client(action_result, param):
@@ -210,7 +221,9 @@ class AthenaConnector(BaseConnector):
 
         count = 0
         for query_id in resp_json.get("NamedQueryIds", []):
-            ret_val, query_json = self._make_boto_call(action_result, "get_named_query", NamedQueryId=query_id)
+            ret_val, query_json = self._make_boto_call(
+                action_result, "get_named_query", NamedQueryId=query_id
+            )
             if phantom.is_fail(ret_val):
                 return ret_val
 
@@ -223,7 +236,9 @@ class AthenaConnector(BaseConnector):
 
     def _handle_run_query(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
-        action_result = self.add_action_result(ActionResult(self._sanitize_action_parameters(param)))
+        action_result = self.add_action_result(
+            ActionResult(self._sanitize_action_parameters(param))
+        )
 
         query = param["query"].strip()
         s3 = param["s3_location"]
@@ -259,7 +274,9 @@ class AthenaConnector(BaseConnector):
 
         if reg_exp.match(query.lower()):
             self.debug_print("Making boto3 call to get named query")
-            ret_val, query_json = self._make_boto_call(action_result, "get_named_query", NamedQueryId=query)
+            ret_val, query_json = self._make_boto_call(
+                action_result, "get_named_query", NamedQueryId=query
+            )
             if phantom.is_fail(ret_val):
                 return ret_val
 
@@ -298,7 +315,9 @@ class AthenaConnector(BaseConnector):
             )
 
         for i in range(0, 60):
-            ret_val, response = self._make_boto_call(action_result, "get_query_execution", QueryExecutionId=execution_id)
+            ret_val, response = self._make_boto_call(
+                action_result, "get_query_execution", QueryExecutionId=execution_id
+            )
             if phantom.is_fail(ret_val):
                 return ret_val
 
@@ -313,7 +332,9 @@ class AthenaConnector(BaseConnector):
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     "Query execution failed: {}".format(
-                        response.get("QueryExecution", {}).get("Status", {}).get("StateChangeReason", "Unknown error")
+                        response.get("QueryExecution", {})
+                        .get("Status", {})
+                        .get("StateChangeReason", "Unknown error")
                     ),
                 )
 
@@ -327,7 +348,9 @@ class AthenaConnector(BaseConnector):
             elif status == "SUCCEEDED":
                 break
 
-        ret_val, response = self._make_boto_call(action_result, "get_query_results", QueryExecutionId=execution_id)
+        ret_val, response = self._make_boto_call(
+            action_result, "get_query_results", QueryExecutionId=execution_id
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
