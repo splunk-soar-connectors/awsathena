@@ -314,7 +314,7 @@ class AthenaConnector(BaseConnector):
                 "Could not get query execution ID after starting query.",
             )
 
-        for i in range(0, 60):
+        for _i in range(0, 60):
             ret_val, response = self._make_boto_call(
                 action_result, "get_query_execution", QueryExecutionId=execution_id
             )
