@@ -1,4 +1,4 @@
-# File: athena_consts.py
+# This source file is athena_consts.py.
 #
 # Copyright (c) 2017-2026 Splunk Inc.
 #

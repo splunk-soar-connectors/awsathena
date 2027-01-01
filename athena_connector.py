@@ -1,4 +1,4 @@
-# File: athena_connector.py
+# This source file is athena_connector.py.
 #
 # Copyright (c) 2017-2026 Splunk Inc.
 #
@@ -383,9 +383,6 @@ class AthenaConnector(BaseConnector):
 
 if __name__ == "__main__":
     import sys
-
-    # import pudb
-    # pudb.set_trace()
 
     if len(sys.argv) < 2:
         print("No test json specified as input")
